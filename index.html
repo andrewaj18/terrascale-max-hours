@@ -87,7 +87,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const fmt=v=>v===null?'<span class="dash">—</span>':(v===0?'<span class="zero">0</span>':String(+v.toFixed(2)));
 const first=n=>n.split(' ')[0].toLowerCase();
 const now=new Date(),curKey=now.toLocaleString('en-US',{month:'short'})+' '+now.getFullYear();
-$('stamp').textContent='Last updated '+UPDATED+'. Refreshed every 24 hours from each Lead CXO’s Team Hours Planner.';
+$('stamp').textContent='Last updated '+UPDATED+'. Refreshed each weekday morning from each Lead CXO’s Team Hours Planner.';
 $('notes').innerHTML='A dash means no hours have been entered. A 0 means zero hours was entered on purpose. Hours shown are Actual if entered, otherwise Planned. The bottom row adds every engagement row once, so nobody is counted twice. '+(FIXED?esc(FIXED)+' ':'')+'Source planners: '+esc(SOURCES)+'. A new column appears as each month gets filled in.';
 function render(){
   const q=$('q').value.trim().toLowerCase(),role=$('role').value,hide=$('hide').checked;

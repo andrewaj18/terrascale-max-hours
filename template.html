@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your max monthly hours</title>
+<meta name="claude:search" content="A lookup table of the maximum hours each TerraScale contractor can bill per client per month. Search by name or client, filter by role, and read totals per person and for the whole team. Styled like a clean scheduling grid with a highlighted current month.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: fixed header, toolbar, one scroll area with sticky headers, name columns and total row */
+:root{--bg:#f6f7f5;--panel:#fff;--ink:#1c2622;--mute:#66726c;--line:#e1e5e1;--acc:#1f6f5c;--acc-soft:#e3f0ec;--now:#fff6cf;--now-line:#e8c84a;--warn:#fff3d6;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--panel:#1b2420;--ink:#e8eeea;--mute:#98a59e;--line:#2c3732;--acc:#5fc2a8;--acc-soft:#1f3a32;--now:#3a3416;--now-line:#c9a92c;--warn:#3a3016;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a17;--panel:#1b2420;--ink:#e8eeea;--mute:#98a59e;--line:#2c3732;--acc:#5fc2a8;--acc-soft:#1f3a32;--now:#3a3416;--now-line:#c9a92c;--warn:#3a3016;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;display:flex;flex-direction:column;overflow:hidden}
+</style>
+</head>
+<body>
+<style>
+header{flex:none;padding:14px 20px 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.stamp{margin:2px 0 0;color:var(--mute);font-size:12.5px}
+.rule{flex:1 1 360px;max-width:560px;background:var(--warn);border-left:3px solid var(--now-line);border-radius:6px;padding:7px 12px;font-size:12.5px;line-height:1.45;margin:0}
+.bar{flex:none;padding:0 20px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input:not([type=checkbox]),.bar select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:34px}
+.bar input[type=search]{flex:1 1 220px;max-width:320px}.bar input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc);margin:0}
+.bar label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.bar input:focus-visible,.bar select:focus-visible,.bar button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.count{margin-left:auto;color:var(--mute);font-size:12.5px}
+.wrap{flex:1;min-height:0;margin:0 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+thead th{position:sticky;top:0;z-index:3;background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;text-align:right;letter-spacing:.02em;border-bottom:0}
+thead th.l{text-align:left}
+.c1{position:sticky;left:0;z-index:2;min-width:150px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.c2{position:sticky;left:150px;z-index:2;min-width:210px;max-width:210px;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
+.c3{min-width:110px}
+thead .c1,thead .c2{z-index:4}
+td.n{text-align:right;min-width:62px}
+.now{background-color:var(--now)!important}
+thead th.now{background-color:var(--now-line)!important;color:#241d00}
+.nm{font-weight:600}
+.rp{color:var(--mute);opacity:.55;font-weight:400}
+tr.first td{border-top:1px solid var(--mute)}
+tr.first:first-child td{border-top:0}
+.dash{color:var(--mute);opacity:.5}
+.zero{color:var(--mute)}
+.role{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.role.lead{background:var(--acc);color:var(--bg)}
+tr.tot td{background:var(--acc-soft);font-weight:700;border-bottom:1px solid var(--line)}
+tr.tot td.now{background-color:var(--now)!important}
+tr.grand td{position:sticky;bottom:0;z-index:2;background:var(--ink);color:var(--bg);font-weight:700;border-bottom:0}
+tr.grand td.c1,tr.grand td.c2{z-index:4}
+tr.grand td.now{background-color:var(--now-line)!important;color:#241d00}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{flex:none;padding:8px 20px 12px;font-size:12px;color:var(--mute);line-height:1.5}
+details summary{cursor:pointer;color:var(--acc);font-weight:600}
+details p{margin:6px 0 0;max-width:900px}
+@media (max-width:700px){.c2{position:static;min-width:170px;max-width:170px}.c1{min-width:120px;max-width:120px}header,.bar,footer{padding-left:12px;padding-right:12px}.wrap{margin:0 12px}}
+</style>
+<header>
+<div><h1>Your max monthly hours</h1><p class="stamp" id="stamp"></p></div>
+<p class="rule">Do not invoice more hours than shown here, unless a managing partner approves. If your hours have changed since the update, check with your Lead CXO.</p>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Search your name or a client" aria-label="Search by name or client">
+<select id="role" aria-label="Filter by role"><option value="">All roles</option><option>Lead CXO</option><option>Support</option><option>Creative Studio</option></select>
+<label for="hide"><input id="hide" type="checkbox" checked> Hide months with no hours</label>
+<span class="count" id="count"></span>
+</div>
+<div class="wrap" id="wrap"><table id="t"></table></div>
+<footer>
+<details><summary>How to read this table</summary>
+<p id="notes"></p></details>
+</footer>
+<script>
+const MONTHS=__MONTHS__;
+const DATA=__DATA__;
+const UPDATED=__UPDATED__;
+const SOURCES=__SOURCES__;
+const FIXED=__FIXED__;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v===null?'<span class="dash">—</span>':(v===0?'<span class="zero">0</span>':String(+v.toFixed(2)));
+const first=n=>n.split(' ')[0].toLowerCase();
+const now=new Date(),curKey=now.toLocaleString('en-US',{month:'short'})+' '+now.getFullYear();
+$('stamp').textContent='Last updated '+UPDATED+'. Refreshed each weekday morning from each Lead CXO’s Team Hours Planner.';
+$('notes').innerHTML='A dash means no hours have been entered. A 0 means zero hours was entered on purpose. Hours shown are Actual if entered, otherwise Planned. The bottom row adds every engagement row once, so nobody is counted twice. '+(FIXED?esc(FIXED)+' ':'')+'Source planners: '+esc(SOURCES)+'. A new column appears as each month gets filled in.';
+function render(){
+  const q=$('q').value.trim().toLowerCase(),role=$('role').value,hide=$('hide').checked;
+  const used=MONTHS.map((m,i)=>DATA.some(r=>r.v[i]!==null)||m===curKey);
+  const cols=MONTHS.map((m,i)=>i).filter(i=>!hide||used[i]);
+  const people={};DATA.forEach(r=>{(people[r.n]=people[r.n]||[]).push(r)});
+  const names=Object.keys(people).sort((a,b)=>first(a).localeCompare(first(b))||a.localeCompare(b));
+  const max=Math.max(1,...DATA.flatMap(r=>r.v.map(x=>x||0)));
+  let h='<thead><tr><th class="l c1">Team member</th><th class="l c2">Client</th><th class="l c3">Role</th>'+cols.map(i=>`<th class="${MONTHS[i]===curKey?'now':''}">${MONTHS[i]}</th>`).join('')+'</tr></thead><tbody>';
+  let shown=0,people_shown=0;
+  names.forEach(n=>{
+    let rs=people[n];
+    const hit=!q||n.toLowerCase().includes(q);
+    rs=rs.filter(r=>(hit||r.c.toLowerCase().includes(q))&&(!role||r.r===role));
+    if(!rs.length)return;
+    people_shown++;
+    rs.forEach((r,k)=>{shown++;
+      h+=`<tr class="${k===0?'first':''}"><td class="c1 ${k?'rp':'nm'}">${esc(r.n)}</td><td class="c2">${esc(r.c)}</td><td class="c3"><span class="role ${r.r==='Lead CXO'?'lead':''}">${esc(r.r)}</span></td>`+cols.map(i=>{const v=r.v[i];const w=v?Math.round(v/max*100):0;return `<td class="n ${MONTHS[i]===curKey?'now':''}"${v?` style="background-image:linear-gradient(90deg,color-mix(in srgb,var(--acc) 16%,transparent) ${w}%,transparent ${w}%)"`:''}>${fmt(v)}</td>`}).join('')+'</tr>';
+    });
+    if(people[n].length>1){
+      h+=`<tr class="tot"><td class="c1" colspan="2" style="max-width:none;min-width:360px">${esc(n)} total</td><td class="c3"></td>`+cols.map(i=>`<td class="n ${MONTHS[i]===curKey?'now':''}">${+people[n].reduce((s,r)=>s+(r.v[i]||0),0).toFixed(2)}</td>`).join('')+'</tr>';
+    }
+  });
+  if(!shown)h+=`<tr><td colspan="${3+cols.length}" class="empty">No one matches that search.</td></tr>`;
+  h+=`<tr class="grand"><td class="c1" colspan="2" style="max-width:none;min-width:360px">Total hours, all contractors</td><td class="c3"></td>`+cols.map(i=>`<td class="n ${MONTHS[i]===curKey?'now':''}">${+DATA.reduce((s,r)=>s+(r.v[i]||0),0).toFixed(2)}</td>`).join('')+'</tr></tbody>';
+  $('t').innerHTML=h;
+  $('count').textContent=people_shown+' of '+names.length+' people';
+}
+['q','role','hide'].forEach(id=>$(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
