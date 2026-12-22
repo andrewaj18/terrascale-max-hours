@@ -1,5 +1,5 @@
 40 Accounting|Eradeh Power Consulting|Support|- - - 59 59 59 59 59 - - - -
-Alex Monteiro|Marel Power|Creative Studio|- - - 0 33 - - - - - - -
+Alex Monteiro|Marel Power|Support|- - - 0 33 - - - - - - -
 Andrew Johnson|Current Chemicals|Lead CXO|- 1 1 1 1 - - - - - - -
 Andrew Johnson|King Crow Studios|Lead CXO|- 5 5 5 5 - - - - - - -
 Andrew Johnson|PowerBox|Lead CXO|3 18 17 17 16.5 - - - - - - -
@@ -34,7 +34,7 @@ Jamie McKee|Astral8 (Accounting, Bookkeeping & Tax Strategy)|Lead CXO|- - - 0 0 
 Jamie McKee|Astral8 (Business Development)|Lead CXO|- - - 0 0 0 - - - - - -
 Jamie McKee|Astral8 (Fundraise)|Lead CXO|- 4.5 25 34.5 37 36 - - - - - -
 Jim Pyke|Eradeh Power Consulting|Lead CXO|- - - 45 - - - - 65 - - -
-Jon Edwards|Marel Power|Creative Studio|- - 18 4 - - - - - - - -
+Jon Edwards|Marel Power|Support|- - 18 4 - - - - - - - -
 Manoj Jhaveri|REDI Partners|Support|- - - - - - - - - - - -
 Michael Martens|Anzer|Support|- 2 19 12 - - - - - - - -
 Michael Martens|Astral8 (Business Development)|Support|- - - 10 11 11 - - - - - -
@@ -45,4 +45,4 @@ Rob Coons|Proximal Energy|Lead CXO|- - - 9 30 - - - - - - -
 Sean McLean|RKYMTN|Support|- - 15 - - - - - - - - -
 Taksch Dube|REDI Partners|Lead CXO|- - - 46.5 46.65 46.65 - - - - - -
 Wdevs|FORGE|Support|- - - - 10 - - - - - - -
-Zach Lawson|PowerBox|Creative Studio|- - 8 0 0 0 - - - - - -
+Zach Lawson|PowerBox|Support|- - 8 0 0 0 - - - - - -
