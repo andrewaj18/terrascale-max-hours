@@ -1,48 +1,48 @@
 40 Accounting|Eradeh Power Consulting|Support|- - - 59 59 59 59 59 - - - -
-Alex Monteiro|FORGE|Support|- - - - 10 - - - - - - -
-Alex Monteiro|Marel Power|Support|- - - 0 33 - - - - - - -
+Alex Monteiro|Marel Power|Creative Studio|- - - 0 33 - - - - - - -
 Andrew Johnson|Current Chemicals|Lead CXO|- 1 1 1 1 - - - - - - -
 Andrew Johnson|King Crow Studios|Lead CXO|- 5 5 5 5 - - - - - - -
 Andrew Johnson|PowerBox|Lead CXO|3 18 17 17 16.5 - - - - - - -
 Andrew Johnson|Volynt Aero|Lead CXO|- 10 21 21 21 - - - - - - -
 Austin Drabik|Anzer|Creative Studio|- - 6 10 - - - - - - - -
-Austin Drabik|FORGE|Creative Studio|- - 0.5 14 6 - - - - - - -
+Austin Drabik|FORGE|Creative Studio|- - 0.5 14 15.75 - - - - - - -
 Austin Drabik|Marel Power|Creative Studio|- - - 9 4 - - - - - - -
 Austin Drabik|Nexceris|Creative Studio|- 90 105 100 80 - - - - - - -
-Austin Drabik|PowerBox|Creative Studio|- - - - 9 2 - - - - - -
+Austin Drabik|PowerBox|Creative Studio|- - - - 16 2 - - - - - -
 Austin Drabik|RKYMTN|Creative Studio|- - 10 - - - - - - - - -
-Carl Cox|Current Chemicals|Support|- - 38 38 38 - - - - - - -
-Cary Berman|Astral8 (Fundraise)|Support|- - - 0 10 - - - - - - -
+Carl Cox|Current Chemicals|Support|- - 38 40.6 40.6 - - - - - - -
+Cary Berman|Astral8 (Fundraise)|Support|- - - 0 10 11 - - - - - -
 Cary Berman|RKYMTN|Lead CXO|- - 21.5 - - - - - - - - -
 Chris Ulloa|Nexceris|Support|- - - - 10 - - - - - - -
 Dhiego Correa|Marel Power|Creative Studio|- 0 2 - - - - - - - - -
-Dhiego Correa|Nexceris|Creative Studio|- - 0 - - - - - - - - -
+Dhiego Correa|Nexceris|Creative Studio|- - 0 0 - - - - - - - -
 Edwin Philogene|FORGE|Lead CXO|- 5 22 0 0 - - - - - - -
-Emily Keliher|FORGE|Creative Studio|- 3 15 25 25 - - - - - - -
-Erik Bjørnard|FORGE|Support|- 3 4 13 10 - - - - - - -
+Emily Keliher|FORGE|Creative Studio|- 3 15 24 25 - - - - - - -
+Erik Bjørnard|FORGE|Support|- 3 4 13 17 - - - - - - -
 Erik Bjørnard|Marel Power|Lead CXO|- 26.3 24 23 20 - - - - - - -
 Erik Bjørnard|Nexceris|Lead CXO|- 25 22 20 25 - - - - - - -
-Erik Bjørnard|PowerBox|Support|3 15 15 15.5 13 - - - - - - -
-Gennady Lager|Nexceris|Creative Studio|- 8.5 1 1 - - - - - - - -
+Erik Bjørnard|PowerBox|Support|3 15 15 15.5 10 - - - - - - -
+Gennady Lager|Nexceris|Creative Studio|- 8.5 1 0 - - - - - - - -
 Herbert Franco|Astral8 (Fundraise)|Creative Studio|- - 10 - - - - - - - - -
 Herbert Franco|FORGE|Creative Studio|- - - - 10 - - - - - - -
 Herbert Franco|Marel Power|Creative Studio|- 0 0 19 30 - - - - - - -
 Herbert Franco|Nexceris|Creative Studio|- - 0 0 - - - - - - - -
 Jackie Gerberry|Astral8 (Accounting, Bookkeeping & Tax Strategy)|Support|- - - 0 11 11 11 11 11 11 11 11
+Jamie Attfield|FORGE|Creative Studio|- - - - 3 - - - - - - -
 Jamie Attfield|Marel Power|Creative Studio|- 12.5 24.5 2 1 - - - - - - -
-Jamie McKee|Astral8 (Accounting, Bookkeeping & Tax Strategy)|Lead CXO|- - - 0 0 - - - - - - -
-Jamie McKee|Astral8 (Business Development)|Lead CXO|- - - 0 0 - - - - - - -
-Jamie McKee|Astral8 (Fundraise)|Lead CXO|- 4.5 25 34.5 37 - - - - - - -
-Jim Pyke|Eradeh Power Consulting|Lead CXO|- - - 61 - - - - 65 - - -
-Jon Edwards|Marel Power|Support|- - 18 4 - - - - - - - -
+Jamie McKee|Astral8 (Accounting, Bookkeeping & Tax Strategy)|Lead CXO|- - - 0 0 0 - - - - - -
+Jamie McKee|Astral8 (Business Development)|Lead CXO|- - - 0 0 0 - - - - - -
+Jamie McKee|Astral8 (Fundraise)|Lead CXO|- 4.5 25 34.5 37 36 - - - - - -
+Jim Pyke|Eradeh Power Consulting|Lead CXO|- - - 45 - - - - 65 - - -
+Jon Edwards|Marel Power|Creative Studio|- - 18 4 - - - - - - - -
 Manoj Jhaveri|REDI Partners|Support|- - - - - - - - - - - -
 Michael Martens|Anzer|Support|- 2 19 12 - - - - - - - -
-Michael Martens|Astral8 (Business Development)|Support|- - - 10 11 - - - - - - -
+Michael Martens|Astral8 (Business Development)|Support|- - - 10 11 11 - - - - - -
 Michael Martens|Nexceris|Support|- - - 1.5 4 - - - - - - -
 Michael Martens|Proximal Energy|Support|- - - 5 15 - - - - - - -
 Rob Coons|Anzer|Lead CXO|- 0 22.25 20.5 - - - - - - - -
 Rob Coons|Proximal Energy|Lead CXO|- - - 9 30 - - - - - - -
 Sean McLean|RKYMTN|Support|- - 15 - - - - - - - - -
 Taksch Dube|REDI Partners|Lead CXO|- - - 46.5 46.65 46.65 - - - - - -
-Wdevs|FORGE|Support|- - - - 15 - - - - - - -
-Zach Lawson|PowerBox|Support|- - 8 - 0 0 - - - - - -
+Wdevs|FORGE|Support|- - - - 10 - - - - - - -
+Zach Lawson|PowerBox|Creative Studio|- - 8 0 0 0 - - - - - -
